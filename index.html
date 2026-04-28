@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siddhant Wanjari | Portfolio</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at 10% 10%, #dbeafe 0%, #f8fafc 35%, #ecfeff 100%);
+            color: #111827;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #ffffff;
+            border: 1px solid #dbe7f5;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.1);
+            position: relative;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            border-bottom: 1px solid #e2e8f0;
+            background-color: #ffffff;
+        }
+
+        .brand {
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            color: #1e3a8a;
+            text-transform: uppercase;
+        }
+
+        .nav {
+            display: flex;
+            gap: 18px;
+        }
+
+        .nav a {
+            color: #475569;
+            font-size: 0.9rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .nav a:hover {
+            color: #1e3a8a;
+        }
+
+        .header {
+            padding: 38px 36px 32px;
+            background: linear-gradient(130deg, #0f172a 0%, #1d4ed8 50%, #0ea5e9 100%);
+            color: #ffffff;
+            position: relative;
+        }
+
+        .header::after {
+            content: "";
+            position: absolute;
+            right: -70px;
+            top: -60px;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 320px;
+            gap: 24px;
+            align-items: start;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: 2.4rem;
+            letter-spacing: 0.3px;
+        }
+
+        .hero p {
+            margin: 10px 0 0;
+            color: #e0ecff;
+            font-size: 1.04rem;
+            max-width: 640px;
+        }
+
+        .photo-slot {
+            height: 260px;
+            border: 2px dashed rgba(255, 255, 255, 0.7);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e0ecff;
+            font-size: 0.95rem;
+            text-align: center;
+            padding: 10px;
+            backdrop-filter: blur(2px);
+        }
+
+        .photo-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .photo-slot .photo-text {
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .meta {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            padding: 18px 36px;
+            background-color: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .meta-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background-color: #ffffff;
+            padding: 10px 12px;
+        }
+
+        .meta-label {
+            margin: 0;
+            font-size: 0.78rem;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .meta-value {
+            margin: 3px 0 0;
+            color: #1e293b;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .content {
+            padding: 26px 36px 30px;
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 18px;
+        }
+
+        .bottom-contact {
+            padding: 0 36px 30px;
+        }
+
+        .bottom-contact .card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .bottom-contact p {
+            margin: 0;
+            color: #334155;
+        }
+
+        .gmail-link {
+            color: #1e40af;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .gmail-link:hover {
+            text-decoration: underline;
+        }
+
+        .card {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+            background-color: #ffffff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.07);
+        }
+
+        .card h2 {
+            margin: 0 0 12px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: #1e293b;
+        }
+
+        .card p {
+            margin: 0;
+            color: #334155;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: #334155;
+        }
+
+        .list-plain {
+            list-style: none;
+            padding: 0;
+        }
+
+        .list-plain li {
+            padding: 8px 0;
+            margin: 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .list-plain li:last-child {
+            border-bottom: none;
+        }
+
+        .skills {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0;
+        }
+
+        .skills li {
+            margin: 0;
+            padding: 7px 12px;
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e3a8a;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .cta {
+            margin-top: 4px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: #1e40af;
+            color: #ffffff;
+        }
+
+        .btn-secondary {
+            background-color: #ffffff;
+            border-color: #cbd5e1;
+            color: #334155;
+        }
+
+        .footer {
+            padding: 14px 36px 24px;
+            color: #64748b;
+            font-size: 0.88rem;
+            border-top: 1px solid #e2e8f0;
+            background-color: #f8fafc;
+        }
+
+        @media (max-width: 920px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .photo-slot {
+                max-width: 320px;
+            }
+
+            .meta {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+
+            .bottom-contact .card {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .top-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .meta {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .photo-slot {
+                height: 220px;
+                max-width: 100%;
+            }
+
+            .content {
+                padding-top: 20px;
+            }
+
+            .top-bar,
+            .header,
+            .meta,
+            .content,
+            .bottom-contact,
+            .footer {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <div class="brand">Portfolio</div>
+            <nav class="nav">
+                <a href="#profile">Profile</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+
+        <header class="header">
+            <div class="hero">
+                <div>
+                    <h1>Siddhant Wanjari</h1>
+                    <p>Computer Engineering Student | Frontend Designer</p>
+                </div>
+                <div class="photo-slot" id="photo-slot">
+                    <img id="profile-photo" src="" alt="Siddhant Wanjari" style="display:none;">
+                    <div class="photo-text" id="photo-text">Add your photo as<br>siddhant-photo.jpg</div>
+                </div>
+            </div>
+        </header>
+
+        <section class="meta">
+            <div class="meta-item">
+                <p class="meta-label">Age</p>
+                <p class="meta-value">18</p>
+            </div>
+            <div class="meta-item">
+                <p class="meta-label">College</p>
+                <p class="meta-value">MIT AOE, Pune</p>
+            </div>
+            <div class="meta-item">
+                <p class="meta-label">Branch</p>
+                <p class="meta-value">Computer Engineering</p>
+            </div>
+            <div class="meta-item">
+                <p class="meta-label">Certification</p>
+                <p class="meta-value">JLPT N5</p>
+            </div>
+        </section>
+
+        <main class="content">
+            <section class="card" id="profile">
+                <h2>Profile</h2>
+                <p>I am a Computer Engineering student with a strong interest in software development and practical innovation. I enjoy building useful solutions and creating clean, user-focused frontend interfaces.</p>
+                <div class="cta">
+                    <a class="btn btn-primary" href="#contact">Get In Touch</a>
+                    <a class="btn btn-secondary" href="#skills">View Skills</a>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Achievements</h2>
+                <ul>
+                    <li>Passed the JLPT N5 exam.</li>
+                    <li>Learnt and built a drone independently.</li>
+                </ul>
+            </section>
+
+            <section class="card" id="skills">
+                <h2>Technical Skills</h2>
+                <ul class="skills">
+                    <li>Python</li>
+                    <li>C Language</li>
+                    <li>HTML</li>
+                    <li>Frontend Design</li>
+                    <li>Vibe Coder</li>
+                </ul>
+            </section>
+
+            <section class="card two-col">
+                <div>
+                    <h2>Focus Areas</h2>
+                    <ul class="list-plain">
+                        <li>Web development foundations</li>
+                        <li>Frontend design and layout</li>
+                        <li>Hands-on engineering projects</li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Contact</h2>
+                    <ul class="list-plain">
+                        <li>Email: siddhantwanjari7@gmail.com</li>
+                        <li>Phone: 8010163542</li>
+                        <li>Location: Pune, India</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <section class="bottom-contact" id="contact">
+            <div class="card">
+                <div>
+                    <h2>Get In Touch</h2>
+                    <p>For Gmail contact, reach me at <a class="gmail-link" href="mailto:siddhantwanjari7@gmail.com">siddhantwanjari7@gmail.com</a>.</p>
+                </div>
+                <a class="btn btn-primary" href="mailto:siddhantwanjari7@gmail.com">Open Gmail</a>
+            </div>
+        </section>
+
+        <footer class="footer">
+            Portfolio of Siddhant Wanjari
+        </footer>
+    </div>
+    <script>
+        (function () {
+            const possibleFiles = [
+                "siddhant-photo.jpg",
+                "siddhant-photo.jpeg",
+                "siddhant-photo.png",
+                "profile-photo.jpg",
+                "profile-photo.jpeg",
+                "profile-photo.png",
+                "photo.jpg",
+                "photo.jpeg",
+                "photo.png"
+            ];
+            const img = document.getElementById("profile-photo");
+            const text = document.getElementById("photo-text");
+
+            function tryLoad(index) {
+                if (index >= possibleFiles.length) {
+                    return;
+                }
+                const testImage = new Image();
+                testImage.onload = function () {
+                    img.src = possibleFiles[index];
+                    img.style.display = "block";
+                    text.style.display = "none";
+                };
+                testImage.onerror = function () {
+                    tryLoad(index + 1);
+                };
+                testImage.src = possibleFiles[index];
+            }
+
+            tryLoad(0);
+        })();
+    </script>
+</body>
+</html>
